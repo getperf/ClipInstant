@@ -12,6 +12,9 @@
     <InformationalVersion>1.0.0</InformationalVersion>
     <Product>ClipInstant</Product>
     <ApplicationIcon>Resources/AppIcon/ClipInstant.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- app.manifest repeats the DPI mode for package validation; it matches ApplicationHighDpiMode. -->
+    <NoWarn>$(NoWarn);WFAC010</NoWarn>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
 
