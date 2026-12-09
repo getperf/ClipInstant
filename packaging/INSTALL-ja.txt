@@ -1,0 +1,33 @@
+ClipInstant 検証版（Windows 11 x64）— 開発者・検証者向け
+
+この手順は、開発中のビルドを自己署名のMSIXで検証PCへ入れるためのものです。
+一般の利用者は、Microsoft StoreまたはGitHub ReleasesのZIPを使ってください。
+
+1. ZIPを展開し、このフォルダ全体を検証用PCへコピーします。
+   .NETは同梱しています。SDKやDesktop Runtimeの別途インストールは不要です。
+
+2. 初回のみ、管理者としてWindows PowerShellを開き、コピーしたフォルダへ移動して実行します。
+   Import-Certificate -FilePath .\ClipInstant-Test.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople
+   これはClipInstant検証用の公開証明書です。秘密鍵は同梱していません。
+   証明書の拇印と期限はBUILD-INFO.txt、SHA256はSHA256SUMS.txtで確認できます。
+
+3. 管理者PowerShellを閉じ、使用する通常ユーザーでMSIXをダブルクリックしてインストールします。
+   App Installerが使えない場合は、通常のWindows PowerShellで実行します。
+   Add-AppxPackage -Path .\ClipInstant_<版>_x64.msix
+   （<版>は同梱のMSIXファイル名に合わせてください。）
+
+4. スタートメニューからClipInstantを起動します。
+   貼り付け・注釈・コピー・ファイル保存・設定保持・ログフォルダを開く操作を確認してください。
+   MSIX版では設定やログがパッケージ固有の場所へリダイレクトされる場合があります。
+   保存先はアプリの設定「診断」から開いて確認してください。
+
+5. 更新は、ClipInstantを閉じてから、同じ発行者・識別名の新しいバージョンをインストールします。
+   アンインストールはWindowsの設定→アプリから行えます。
+   アンインストールで設定やログが削除される場合があるため、必要なログは先に別フォルダへコピーしてください。
+   利用者が明示的に保存した画像はアプリの設定・ログとは別です。
+
+注意:
+・このMSIXは自己署名の検証配布用です。一般公開向けの署名ではありません。
+・組織の管理ポリシーで許可されない場合は、管理者に確認してください。
+・証明書にはタイムスタンプを付けていません。期限前に新しい署名で再配布してください。
+・容量不足の拒否は、PCの空きメモリと操作内容によって起きる条件が変わります。

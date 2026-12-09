@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="uap rescap">
+  <Identity Name="ClipInstant.Preview" Publisher="CN=ClipInstant Development" Version="0.2.1.0" ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>ClipInstant</DisplayName>
+    <PublisherDisplayName>ClipInstant Development</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <Description>Paste, edit and copy screenshots.</Description>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.22000.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Resources><Resource Language="ja-jp" /><Resource Language="en-us" /></Resources>
+  <Applications>
+    <Application Id="App" Executable="ClipInstant.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="ClipInstant" Description="Paste, edit and copy screenshots."
+                          BackgroundColor="transparent" Square44x44Logo="Assets\Square44x44Logo.png"
+                          Square150x150Logo="Assets\Square150x150Logo.png" />
+    </Application>
+  </Applications>
+  <Capabilities><rescap:Capability Name="runFullTrust" /></Capabilities>
+</Package>
